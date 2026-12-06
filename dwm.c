@@ -4283,7 +4283,11 @@ spawn(const Arg *arg)
 
 	if ((pid = fork()) == -1) {
 		fprintf(stderr, "dwm: fork failed: %s\n", strerror(errno));
+		#if RIODRAW_PATCH
+		return -1;
+		#else
 		return;
+		#endif // RIODRAW_PATCH
 	}
 
 	if (pid == 0) {
@@ -4770,6 +4774,8 @@ unmanage(Client *c, int destroyed)
 	else {
 		xkb = findxkb(c->win);
 		if (xkb != NULL) {
+			if (xkb == xkbSaved)
+				xkbSaved = xkb->next; /* keep the list head valid */
 			if (xkb->prev)
 				xkb->prev->next = xkb->next;
 			if (xkb->next)
