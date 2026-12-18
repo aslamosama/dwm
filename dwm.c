@@ -238,6 +238,12 @@ enum {
 	#if BAR_STATUSBUTTON_PATCH
 	ClkButton,
 	#endif // BAR_STATUSBUTTON_PATCH
+	#if BAR_CLOCK_PATCH
+	ClkClockText,
+	#endif // BAR_CLOCK_PATCH
+	#if BAR_DWMLOGO_PATCH
+	ClkLogo,
+	#endif // BAR_DWMLOGO_PATCH
 	#if TAB_PATCH
 	ClkTabBar,
 	#endif // TAB_PATCH
@@ -5556,6 +5562,9 @@ main(int argc, char *argv[])
 		die("dwm: cannot get xcb connection\n");
 	#endif // SWALLOW_PATCH
 	checkotherwm();
+	#if BAR_CLOCK_PATCH
+	init_clock();
+	#endif // BAR_CLOCK_PATCH
 	#if XRESOURCES_PATCH || XRDB_PATCH
 	XrmInitialize();
 	load_xresources();
@@ -5577,8 +5586,14 @@ main(int argc, char *argv[])
 	runautostart();
 	#endif
 	run();
+	#if BAR_CLOCK_PATCH
+	stop_clock();
+	#endif // BAR_CLOCK_PATCH
 	cleanup();
 	XCloseDisplay(dpy);
+	#if BAR_CLOCK_PATCH
+	cleanup_clock();
+	#endif // BAR_CLOCK_PATCH
 	#if RESTARTSIG_PATCH
 	if (restart)
 		execvp(argv[0], argv);
